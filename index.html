@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cothe - Profile Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+            min-height: 100vh;
+        }
+
+        .dashboard-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #374151;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .teal-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: #10b981;
+            transform: scale(1.1);
+        }
+
+        .tech-badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #059669;
+        }
+
+        .bar-chart-bar {
+            transition: height 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="min-h-screen flex">
+        <!-- Left Sidebar -->
+        <aside class="w-80 sidebar-gradient text-white p-8 flex flex-col">
+            <!-- Profile Section -->
+            <div class="mb-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-bolt text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold">cothe</span>
+                </div>
+                <div class="bg-white/10 rounded-xl p-6 mb-6">
+                    <img src="https://picsum.photos/seed/cothe-profile/200/200.jpg" alt="cothe profile" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white/30">
+                    <h2 class="text-2xl font-bold text-center mb-1">cothe</h2>
+                    <p class="text-white/80 text-center text-sm mb-4">SAP Digital Manufacturing</p>
+                    <p class="text-center text-white/90 text-sm">컨설턴트 · 아키텍트 · 개발자</p>
+                </div>
+                <div class="text-center mb-6">
+                    <p class="text-white/90 text-sm">15년차 IT 엔지니어</p>
+                    <p class="text-white/70 text-xs mt-1">디지털 혁신을 통한 제조업의 미래 설계</p>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="mt-auto">
+                <h3 class="text-sm font-semibold mb-4 text-white/80">Connect</h3>
+                <div class="flex justify-center space-x-4">
+                    <a href="mailto:gesap9@gmail.com" class="social-icon text-white/80 hover:text-white">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                    <a href="https://github.com/cothe" class="social-icon text-white/80 hover:text-white">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/cothe" class="social-icon text-white/80 hover:text-white">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="social-icon text-white/80 hover:text-white">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Content Area -->
+        <main class="flex-1 p-8">
+            <!-- Top Status Bar -->
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex-1 max-w-md">
+                    <div class="flex items-center mb-2">
+                        <span class="text-sm text-gray-600 mr-3">Career Progress</span>
+                        <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full teal-gradient rounded-full" style="width: 75%"></div>
+                        </div>
+                        <span class="text-sm font-semibold text-teal-600 ml-3">75%</span>
+                    </div>
+                    <p class="text-xs text-gray-500">Senior Level · 15 Years Experience</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-bell text-gray-600"></i>
+                    </button>
+                    <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-cog text-gray-600"></i>
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-gray-300 overflow-hidden">
+                        <img src="https://picsum.photos/seed/cothe-profile/200/200.jpg" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Career Status -->
+                <div class="dashboard-card p-6 fade-in">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-4">Career Status</h3>
+                    <div class="mb-4">
+                        <div class="stat-value">15<span class="text-xl text-gray-400 ml-1">년</span></div>
+                        <p class="stat-label mt-2">IT 엔지니어 경력</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm font-semibold">
+                                <i class="fas fa-arrow-up mr-1"></i>Senior
+                            </span>
+                        </div>
+                        <svg class="w-20 h-10" viewBox="0 0 100 40">
+                            <polyline fill="none" stroke="#e5e7eb" stroke-width="2" points="0,35 20,30 40,25 60,20 80,15 100,10"/>
+                            <polyline fill="none" stroke="#10b981" stroke-width="2" points="0,35 20,30 40,25 60,20 80,15 100,10"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Skill Balance -->
+                <div class="dashboard-card p-6 fade-in" style="animation-delay: 0.1s">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-4">Skill Balance</h3>
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="relative">
+                            <svg class="progress-ring w-32 h-32">
+                                <circle class="text-gray-200" stroke="currentColor" stroke-width="8" fill="transparent" r="56" cx="64" cy="64"/>
+                                <circle class="progress-ring-circle text-teal-500" stroke="currentColor" stroke-width="8" fill="transparent" r="56" cx="64" cy="64" stroke-dasharray="351.86" stroke-dashoffset="98.52" stroke-linecap="round"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-3xl font-bold text-gray-700">72%</span>
+                                <span class="text-xs text-gray-500">Backend</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-around text-xs">
+                        <div class="flex items-center text-teal-600">
+                            <i class="fas fa-server mr-1"></i>
+                            <span>820 pts</span>
+                        </div>
+                        <div class="flex items-center text-gray-500">
+                            <i class="fas fa-code mr-1"></i>
+                            <span>Frontend</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Projects -->
+                <div class="dashboard-card p-6 fade-in" style="animation-delay: 0.2s">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-4">Active Projects</h3>
+                    <div class="stat-value">6</div>
+                    <p class="stat-label mt-2">진행 중인 프로젝트</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">Completed</span>
+                            <span class="font-semibold text-gray-700">24 projects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="dashboard-card p-6 fade-in" style="animation-delay: 0.3s">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-4">Top Technologies</h3>
+                    <div class="stat-value">7.6<span class="text-xl text-gray-400 ml-1">개</span></div>
+                    <p class="stat-label mt-2">주요 기술 스택</p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="tech-badge px-2 py-1 rounded text-xs font-medium">SAP</span>
+                        <span class="tech-badge px-2 py-1 rounded text-xs font-medium">JavaScript</span>
+                        <span class="tech-badge px-2 py-1 rounded text-xs font-medium">Node.js</span>
+                        <span class="tech-badge px-2 py-1 rounded text-xs font-medium">Python</span>
+                        <span class="tech-badge px-2 py-1 rounded text-xs font-medium">AWS</span>
+                    </div>
+                </div>
+
+                <!-- GitHub Activity -->
+                <div class="dashboard-card p-6 fade-in" style="animation-delay: 0.4s">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-4">GitHub Activity</h3>
+                    <div class="stat-value">2,450<span class="text-lg text-gray-400 ml-1">commits</span></div>
+                    <p class="stat-label mt-2">2024년 기여</p>
+                    <div class="mt-4 flex items-end justify-between h-16 px-2">
+                        <div class="flex flex-col items-center">
+                            <div class="bar-chart-bar w-6 bg-gray-200 rounded-t" style="height: 40%"></div>
+                            <span class="text-xs text-gray-400 mt-1">Jan</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bar-chart-bar w-6 bg-gray-200 rounded-t" style="height: 55%"></div>
+                            <span class="text-xs text-gray-400 mt-1">Feb</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bar-chart-bar w-6 bg-gray-200 rounded-t" style="height: 45%"></div>
+                            <span class="text-xs text-gray-400 mt-1">Mar</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bar-chart-bar w-6 bg-teal-500 rounded-t" style="height: 90%"></div>
+                            <span class="text-xs text-gray-400 mt-1">Apr</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bar-chart-bar w-6 bg-gray-200 rounded-t" style="height: 60%"></div>
+                            <span class="text-xs text-gray-400 mt-1">May</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bar-chart-bar w-6 bg-gray-200 rounded-t" style="height: 50%"></div>
+                            <span class="text-xs text-gray-400 mt-1">Jun</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact & Location -->
+                <div class="dashboard-card p-6 fade-in" style="animation-delay: 0.5s">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-4">Contact</h3>
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 teal-gradient rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-envelope text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Email</p>
+                            <p class="font-semibold text-gray-700">gesap9@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Location</p>
+                            <p class="font-semibold text-gray-700">Seoul, Korea</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expertise Section -->
+            <div class="mt-8 dashboard-card p-6 fade-in" style="animation-delay: 0.6s">
+                <h3 class="text-lg font-semibold text-gray-700 mb-6">Core Expertise</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 teal-gradient rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-industry text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-1">SAP MES/MII</h4>
+                            <p class="text-sm text-gray-500">제조실행시스템 구축 및 운영</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 teal-gradient rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-cubes text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-1">Digital Twin</h4>
+                            <p class="text-sm text-gray-500">디지털 트윈 플랫폼 개발</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 teal-gradient rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-cloud text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-1">Cloud Architecture</h4>
+                            <p class="text-sm text-gray-500">클라우드 기반 아키텍처 설계</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Preview -->
+            <div class="mt-6 dashboard-card p-6 fade-in" style="animation-delay: 0.7s">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-semibold text-gray-700">Featured Projects</h3>
+                    <a href="#" class="text-teal-600 hover:text-teal-700 text-sm font-medium">
+                        View All <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-teal-300 transition-colors cursor-pointer">
+                        <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center mb-3">
+                            <i class="fas fa-microchip text-teal-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-700 mb-1">SAP MES 시스템</h4>
+                        <p class="text-sm text-gray-500">대기업 공장 생산 효율화</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-teal-300 transition-colors cursor-pointer">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                            <i class="fas fa-vr-cardboard text-blue-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-700 mb-1">디지털 트윈</h4>
+                        <p class="text-sm text-gray-500">1:1 공장 모방 솔루션</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-teal-300 transition-colors cursor-pointer">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                            <i class="fas fa-brain text-purple-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-700 mb-1">AI 품질 관리</h4>
+                        <p class="text-sm text-gray-500">컴퓨터 비전 품질 검출</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Animate progress ring on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressCircle = document.querySelector('.progress-ring-circle');
+            const circumference = 2 * Math.PI * 56;
+            const percent = 72;
+            const offset = circumference - (percent / 100) * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+
+            // Animate bars
+            const bars = document.querySelectorAll('.bar-chart-bar');
+            bars.forEach((bar, index) => {
+                const height = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = height;
+                }, 100 + index * 100);
+            });
+        });
+
+        // Card hover effects
+        document.querySelectorAll('.dashboard-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
